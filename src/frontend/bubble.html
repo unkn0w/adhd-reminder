@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>ADHD-Reminder</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #1c1c1e;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
+  }
+  .kicker { font-size: 13px; line-height: 1.2; opacity: 0.72; }
+  .task {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+  <div class="kicker">Pracujesz nad:</div>
+  <div class="task" id="task"></div>
+  <script>
+    const el = document.getElementById('task');
+    const ink = (hex) => {
+      const n = parseInt(String(hex).slice(1), 16);
+      const y = (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
+      return y > 150 ? '#1c1c1e' : '#fff';
+    };
+    const show = ({ task, color }) => {
+      el.textContent = task || '';
+      const bg = /^#[0-9a-f]{6}$/i.test(color || '') ? color : '#1c1c1e';
+      document.documentElement.style.background = bg;
+      document.body.style.background = bg;
+      document.body.style.color = ink(bg);
+    };
+    tiny.api.on('toast', show);
+    tiny.api.call('getSettings').then(show);
+    document.body.addEventListener('click', () => tiny.api.call('openConfig'));
+  </script>
+</body>
+</html>

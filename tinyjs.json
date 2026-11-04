@@ -1,0 +1,14 @@
+{
+  "$schema": "https://tinyjs.app/schema/tinyjs.schema.json",
+  "name": "adhd-reminder",
+  "title": "ADHD-Reminder",
+  "size": "400x460",
+  "id": "pl.mrugalski.adhdreminder",
+  "version": "0.1.0",
+  "minTinyjsVersion": "0.42.3",
+  "contextMenu": false,
+  "offscreenRescue": false,
+  "chrome": {
+    "windowControls": ["close"]
+  }
+}

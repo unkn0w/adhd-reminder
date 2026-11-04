@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>ADHD-Reminder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="form">
+  <label for="task">Nad czym teraz pracujesz?</label>
+  <input id="task" type="text" placeholder="tutaj wpisz" autocomplete="off" autofocus>
+  <label for="every">Jak często przypominać?</label>
+  <input id="every" type="range" min="30" max="600" step="30" value="300">
+  <div id="every-label" class="slider-value">co 5 minut</div>
+  <label for="show">Jak długo pokazywać?</label>
+  <input id="show" type="range" min="2" max="30" step="1" value="4">
+  <div id="show-label" class="slider-value">przez 4 sekundy</div>
+  <label for="color">Kolor tła</label>
+  <input id="color" type="color" value="#1c1c1e">
+  <label class="check">
+    <input id="menubar-only" type="checkbox">
+    Pokazuj tylko w pasku systemowym, bez docka
+  </label>
+  <button type="submit">Pracuj!</button>
+</form>
+<script src="app.js"></script>
+</body>
+</html>
