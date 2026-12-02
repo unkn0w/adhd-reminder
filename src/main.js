@@ -67,23 +67,19 @@ function ensureBubble(app) {
   bubbleReady = true;
 }
 
-async function targetScreen(app) {
+async function mainScreen(app) {
   const screens = await app.screens();
-  try {
-    const { x, y } = await app.mousePosition();
-    const hit = screens.find((s) => x >= s.x && y >= s.y && x < s.x + s.width && y < s.y + s.height);
-    if (hit) return hit;
-  } catch {}
   return screens.find((s) => s.primary) || screens[0];
 }
 
 async function showBubble(app) {
   if (!task) return;
   ensureBubble(app);
-  const screen = await targetScreen(app);
+  const screen = await mainScreen(app);
   if (!screen) return;
-  const x = Math.round(screen.x + (screen.width - BUBBLE_W) / 2);
-  const y = Math.round(screen.visible.y);
+  const area = screen.visible || screen;
+  const x = Math.max(area.x, Math.round(area.x + area.width * 0.9 - BUBBLE_W));
+  const y = Math.round(area.y);
   const bubble = app.window('bubble');
   const gen = ++bubbleGen;
   bubble.push('toast', { task, color: bgColor });

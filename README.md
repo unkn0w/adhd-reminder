@@ -2,7 +2,7 @@
 
 Mała aplikacja na macOS, która trzyma w pamięci jedno zadanie nad którym właśnie pracujesz i co jakiś czas pokazuje je na górze ekranu.
 
-Nie używa powiadomień systemowych i nie generuje żadnych dźwięków. Nad paskiem menu, na środku ekranu, na chwilę pojawia się pasek:
+Nie używa powiadomień systemowych i nie generuje żadnych dźwięków. Nad paskiem menu głównego monitora, około 10% od prawej krawędzi, na chwilę pojawia się pasek:
 
 ```
 Pracujesz nad:
